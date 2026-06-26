@@ -1,0 +1,87 @@
+@import "tailwindcss";
+:root {
+  --bg-base:      #0f1117;
+  --bg-card:      #1a1d27;
+  --bg-input:     #0f1117;
+  --bg-sidebar:   #13151f;
+  --border:       rgba(255,255,255,0.06);
+  --border-input: rgba(255,255,255,0.08);
+  --text-primary: #f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:   #475569;
+  --text-hint:    #334155;
+}
+
+[data-theme="light"] {
+  --bg-base:      #f1f5f9;
+  --bg-card:      #ffffff;
+  --bg-input:     #f8fafc;
+  --bg-sidebar:   #1e293b;
+  --border:       rgba(0,0,0,0.07);
+  --border-input: rgba(0,0,0,0.10);
+  --text-primary: #0f172a;
+  --text-secondary:#475569;
+  --text-muted:   #94a3b8;
+  --text-hint:    #cbd5e1;
+}
+
+[data-theme="light"] [class*="bg-[#1a1d27]"],
+[data-theme="light"] [class*="bg-[#0f1117]"] {
+  background-color: var(--bg-card) !important;
+}
+
+[data-theme="light"] [class*="border-white/"] {
+  border-color: var(--border) !important;
+}
+
+[data-theme="light"] [class*="bg-white/"] {
+  background-color: var(--bg-card) !important;
+}
+
+[data-theme="light"] [class*="text-white"] {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] [class*="text-gray"] {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="light"] [data-force-dark] {
+  --bg-base:      #0f1117;
+  --bg-card:      #1a1d27;
+  --bg-input:     #0f1117;
+  --bg-sidebar:   #13151f;
+  --border:       rgba(255,255,255,0.06);
+  --border-input: rgba(255,255,255,0.08);
+  --text-primary: #f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:   #475569;
+  --text-hint:    #334155;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color 0.2s, color 0.2s;
+}
+.t-input-field {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.t-input-field:focus { border-color: #3b82f6; }
+.t-input-field::placeholder { color: var(--text-muted); }
+
+.t-card    { background-color: var(--bg-card);   border-color: var(--border); }
+.t-input   { background-color: var(--bg-input);  border-color: var(--border-input); color: var(--text-primary); }
+.t-primary { color: var(--text-primary); }
+.t-secondary{ color: var(--text-secondary); }
+.t-muted   { color: var(--text-muted); }
+.t-border  { border-color: var(--border); }
+.t-sidebar { background-color: var(--bg-sidebar); }
